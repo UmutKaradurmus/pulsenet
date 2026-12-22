@@ -16,6 +16,6 @@ export function launch() {
   const executablePath = candidates.find((p) => p && existsSync(p));
   if (!executablePath) throw new Error('Chrome not found. Set CHROME_PATH.');
   const args = ['--mute-audio', '--autoplay-policy=document-user-activation-required', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'];
-  if (process.env.CI) args.push('--no-sandbox');
+  if (process.env.CI) args.push('--no-sandbox', '--use-angle=swiftshader');
   return puppeteer.launch({ executablePath, headless: true, args });
 }

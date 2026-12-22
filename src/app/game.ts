@@ -58,7 +58,7 @@ export function createGame(canvas: HTMLCanvasElement, root: HTMLElement): Game {
   let offersAt = 0;
 
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const quality = new QualityController(coarse ? 1 : 2);
+  const quality = new QualityController(params.quality ?? (coarse ? 1 : 2));
   const accumulator = new Accumulator(STEP);
   const hitStop = new HitStop();
   const audio: GameAudio = createAudio();

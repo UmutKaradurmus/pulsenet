@@ -80,7 +80,7 @@ export default [
       await retry(page, '.pn-result-actions button:nth-child(2)', true);
       await loseRun(page);
       await review(ctx, 'gameover');
-      await page.waitForSelector(retryButton, { visible: true, timeout: 5000 });
+      await page.waitForSelector(retryButton, { visible: true });
     },
   },
 ];

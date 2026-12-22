@@ -11,7 +11,7 @@ import embed from '../tests/e2e/embed.mjs';
 import visual from '../tests/e2e/visual.mjs';
 import leaderboard from '../tests/e2e/leaderboard.mjs';
 import audio from '../tests/e2e/audio.mjs';
-import { deadline } from '../tests/e2e/helpers.mjs';
+import { deadline, PATIENCE, SLOW } from '../tests/e2e/helpers.mjs';
 
 // Longest first, so that the workers finish together.
 const suites = [visual, lifecycle, leaderboard, mobile, controls, embed, boot, audio];
@@ -37,7 +37,7 @@ const host = `<!doctype html>
     });
   </script>
   <iframe id="game-frame" name="game" width="800" height="600"
-    src="/?test=1&amp;seed=2&amp;lang=en"></iframe>
+    src="/?test=1&amp;seed=2&amp;lang=en${SLOW ? '&amp;quality=0' : ''}"></iframe>
   <iframe name="sibling" width="1" height="1" src="/e2e-sibling.html"></iframe>
 </body>
 </html>`;
@@ -87,6 +87,7 @@ async function runCase(browser, origin, driver, test) {
   let page;
   try {
     page = await context.newPage();
+    page.setDefaultTimeout(5000 * PATIENCE);
     page.setDefaultTimeout(5000);
     page.setDefaultNavigationTimeout(8000);
     await page.setViewport({ width: 960, height: 640, deviceScaleFactor: 1 });
@@ -144,7 +145,7 @@ async function runCase(browser, origin, driver, test) {
   }
 }
 
-const WORKERS = 3;
+const WORKERS = SLOW ? 2 : 3;
 
 async function main() {
   if (process.argv.includes('--build') || !existsSync('dist/index.html')) {

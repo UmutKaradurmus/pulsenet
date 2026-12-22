@@ -8,10 +8,13 @@ import { createStore } from '../../../src/app/storage';
 describe('params', () => {
   it('honours seed only in test mode and validates everything', () => {
     expect(parseParams('?seed=5').seed).toBeNull();
-    expect(parseParams('?test=1&seed=5')).toEqual({ test: true, seed: 5, lang: null });
+    expect(parseParams('?test=1&seed=5')).toEqual({ test: true, seed: 5, quality: null, lang: null });
     expect(parseParams('?test=1&seed=99999999999').seed).toBeNull();
     expect(parseParams('?test=1&seed=-1').seed).toBeNull();
     expect(parseParams('?test=true').test).toBe(false);
+    expect(parseParams('?test=1&quality=0').quality).toBe(0);
+    expect(parseParams('?quality=0').quality).toBeNull();
+    expect(parseParams('?test=1&quality=9').quality).toBeNull();
     expect(parseParams('?lang=tr').lang).toBe('tr');
     expect(parseParams('?lang=<b>').lang).toBeNull();
   });

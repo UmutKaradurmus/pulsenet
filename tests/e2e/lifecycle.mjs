@@ -19,7 +19,7 @@ export default [
       const result = await loseRun(page);
       assert.ok(result.wave > 0);
       assert.ok(result.score > 0);
-      await page.waitForSelector('.pn-result-panel', { visible: true, timeout: 5000 });
+      await page.waitForSelector('.pn-result-panel', { visible: true });
       // Still inside the guard: must be ignored.
       await page.click(retryButton);
       assert.equal(await page.evaluate(() => window.__pulsenet.screen), 'gameover');

@@ -49,7 +49,7 @@ export default [
       });
       const lost = await loseRun(frame);
       await pause(550);
-      await frame.waitForSelector(submitButton, { visible: true, timeout: 5000 });
+      await frame.waitForSelector(submitButton, { visible: true });
       await frame.click(submitButton);
       await waitFor(page, 'submit message', () => window.messages.some((m) => m.type === 'submit'));
       const run = await page.evaluate(() => window.messages.find((m) => m.type === 'submit'));

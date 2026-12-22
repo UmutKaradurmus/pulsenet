@@ -13,8 +13,8 @@ export async function deadline(promise, milliseconds, description) {
       promise,
       new Promise((_, reject) => {
         timer = setTimeout(() => {
-          reject(new Error(`${description} timed out after ${milliseconds} ms`));
-        }, milliseconds);
+          reject(new Error(`${description} timed out after ${milliseconds * PATIENCE} ms`));
+        }, milliseconds * PATIENCE);
       }),
     ]);
   } finally {
@@ -22,13 +22,17 @@ export async function deadline(promise, milliseconds, description) {
   }
 }
 
+/** CI machines draw on the CPU: use the lowest quality and be patient. */
+export const SLOW = Boolean(process.env.CI);
+export const PATIENCE = SLOW ? 6 : 1;
+
 export const pause = ms => new Promise(done => setTimeout(done, ms));
 
 export async function waitFor(target, description, predicate, ...args) {
   try {
     const handle = await target.waitForFunction(
       predicate,
-      { timeout: 5000, polling: 'raf' },
+      { timeout: 5000 * PATIENCE, polling: 'raf' },
       ...args,
     );
     await handle.dispose();
@@ -45,7 +49,7 @@ export async function screen(target, expected) {
 
 export async function openGame({ page, origin }, lang = 'en', seed = 2) {
   const url = new URL('/', origin);
-  url.search = new URLSearchParams({ test: '1', seed: String(seed), lang }).toString();
+  url.search = new URLSearchParams({ test: '1', seed: String(seed), lang, ...(SLOW && { quality: '0' }) }).toString();
   await page.goto(url.href, { waitUntil: 'load' });
   await screen(page, 'menu');
   await page.evaluate(() => window.__pulsenet.setManual(true));
@@ -55,7 +59,7 @@ export async function start(page, touch = false) {
   if (touch) await page.tap(playButton);
   else await page.click(playButton);
   await screen(page, 'playing');
-  await page.waitForSelector('.pn-hud-vitals', { visible: true, timeout: 5000 });
+  await page.waitForSelector('.pn-hud-vitals', { visible: true });
 }
 
 export async function manual(target, enabled) {

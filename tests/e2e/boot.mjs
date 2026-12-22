@@ -20,10 +20,10 @@ export default [
     name: 'boot without test flag',
     async run({ page, origin }) {
       await page.goto(`${origin}/?lang=en&seed=2`, { waitUntil: 'load' });
-      await page.waitForSelector(playButton, { visible: true, timeout: 5000 });
+      await page.waitForSelector(playButton, { visible: true });
       assert.equal(await page.evaluate(() => typeof window.__pulsenet), 'undefined');
       await page.click(playButton);
-      await page.waitForSelector('.pn-hud-vitals', { visible: true, timeout: 5000 });
+      await page.waitForSelector('.pn-hud-vitals', { visible: true });
       assert.equal(await page.evaluate(() => typeof window.__pulsenet), 'undefined');
     },
   },
@@ -39,7 +39,7 @@ export default [
       });
       await page.goto(`${origin}/?lang=en`, { waitUntil: 'load' });
       const panel = '.pn-unsup-panel';
-      await page.waitForSelector(panel, { visible: true, timeout: 5000 });
+      await page.waitForSelector(panel, { visible: true });
       assert.equal(
         await page.$eval(`${panel} .pn-panel-title`, node => node.textContent),
         'WEBGL2 UNAVAILABLE',
