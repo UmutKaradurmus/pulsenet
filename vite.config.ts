@@ -14,5 +14,6 @@ export default defineConfig({
     transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }],
   }],
   build: { target: 'es2020', modulePreload: { polyfill: false } },
-  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
+  // Whole runs are simulated in some tests; CI machines need several times longer than a laptop.
+  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node', testTimeout: 60_000 },
 });
