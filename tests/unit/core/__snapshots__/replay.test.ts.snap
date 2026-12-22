@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`deterministic maths > gives the bits recorded when this was written, in any engine 1`] = `
+[
+  "0.9438182093746337",
+  "0.8223966878149287",
+  "-0.40489178628508343",
+]
+`;

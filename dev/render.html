@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>PULSENET · Renderer gallery</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #070b16; color: #d8e8ff; }
+    canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; }
+    aside {
+      position: fixed; top: 14px; left: 14px; padding: 14px;
+      border: 1px solid #7c9aff42; border-radius: 12px;
+      background: #080e20db; backdrop-filter: blur(12px);
+      display: grid; gap: 10px; max-width: calc(100vw - 28px);
+    }
+    strong { letter-spacing: .17em; font-size: 13px; color: #4be1ff; }
+    label { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    select, button {
+      font: inherit; font-size: 12px; color: #e3eeff;
+      border: 1px solid #7c9aff60; background: #111c38;
+      border-radius: 6px; padding: 6px 9px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: #4be1ff; }
+    input { accent-color: #4be1ff; }
+    output { color: #94a9cc; font-size: 11px; }
+    @media (max-width: 650px) {
+      aside { grid-template-columns: repeat(2, auto); padding: 9px; gap: 6px; }
+      strong, output { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="arena" aria-label="Synthetic network defense scene"></canvas>
+  <aside id="panel">
+    <strong>PULSENET / GALLERY</strong>
+    <label>Quality
+      <select id="quality">
+        <option value="2">High</option>
+        <option value="1">Medium</option>
+        <option value="0">Low</option>
+      </select>
+    </label>
+    <label><input id="motion" type="checkbox"> Reduced motion</label>
+    <label><input id="target" type="checkbox" checked> Valid tether</label>
+    <label><input id="idle" type="checkbox"> Menu backdrop</label>
+    <label><input id="freeze" type="checkbox"> Freeze</label>
+    <button id="burst">Boss burst</button>
+    <button id="damage">Core damage</button>
+    <button id="restore">Context cycle</button>
+    <button id="hide">Clean view</button>
+    <output id="stats"></output>
+  </aside>
+  <script type="module" src="./render.ts"></script>
+</body>
+</html>
